@@ -8,7 +8,7 @@ FROM builder AS tethys
 RUN git clone --branch source-disagg https://github.com/JGCRI/tethys.git /usr/local/tethys
 RUN pip3 install -e /usr/local/tethys
 # gcamreader 1.4.0 (pinned by tethys) requires requests~=2.20.1, so pip downgrades requests/urllib3/idna to 2018 versions, which breaks
-# conda, jupyterlab-server and urllib3 itself ("No module named urllib3.packages.six.moves"). Put current versions back; gcamreader works with them.
+# conda, jupyterlab-server and urllib3 itself ("No module named urllib3.packages.six.moves").
 RUN pip3 install --upgrade --no-deps requests urllib3 idna charset-normalizer && python -c "import requests, urllib3, gcamreader, tethys"
 RUN apt-get -y update && apt-get install -y openjdk-11-jdk-headless openjdk-11-jre-headless
 COPY notebooks /home/jovyan/notebooks
